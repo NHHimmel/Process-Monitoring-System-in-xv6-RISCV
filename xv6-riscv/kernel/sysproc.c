@@ -126,3 +126,21 @@ sys_sleep(void)
   sys_pause();
   return 0;
 }
+extern int procinfo(int);
+extern int procfilter(int);
+
+uint64
+sys_psinfo(void)
+{
+  int pid;
+  argint(0, &pid);
+  return procinfo(pid);
+}
+
+uint64
+sys_psfilter(void)
+{
+  int state;
+  argint(0, &state);
+  return procfilter(state);
+}
