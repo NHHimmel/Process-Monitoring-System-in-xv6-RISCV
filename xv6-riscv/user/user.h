@@ -29,6 +29,8 @@ int ps(void);
 int sleep(int);
 int psinfo(int);
 int psfilter(int);
+int pscount(void);
+int psstat(void);
 
 // ulib.c
 int stat(const char *, struct stat *);

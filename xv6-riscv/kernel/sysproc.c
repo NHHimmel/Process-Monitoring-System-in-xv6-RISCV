@@ -128,6 +128,8 @@ sys_sleep(void)
 }
 extern int procinfo(int);
 extern int procfilter(int);
+extern int proccount(void);
+extern void procstat(void);
 
 uint64
 sys_psinfo(void)
@@ -143,4 +145,17 @@ sys_psfilter(void)
   int state;
   argint(0, &state);
   return procfilter(state);
+}
+
+uint64
+sys_pscount(void)
+{
+  return proccount();
+}
+
+uint64
+sys_psstat(void)
+{
+  procstat();
+  return 0;
 }
