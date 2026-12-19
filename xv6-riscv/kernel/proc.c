@@ -771,3 +771,44 @@ procfilter(int state)
 
   return matches;
 }
+
+int
+proccount(void)
+{
+  int count = 0;
+
+  for(struct proc *p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+    // Zombies still occupy a slot until wait() collects them.
+    if(p->state != UNUSED)
+      count++;
+    release(&p->lock);
+  }
+  return count;
+}
+
+void
+procstat(void)
+{
+  int counts[ZOMBIE + 1] = {0};
+
+  for(struct proc *p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+    counts[p->state]++;
+    release(&p->lock);
+  }
+
+  // Use the same scan for the breakdown and the allocated total.
+  int allocated = counts[USED] + counts[SLEEPING] + counts[RUNNABLE]
+                  + counts[RUNNING] + counts[ZOMBIE];
+
+  printk("Process Table Statistics\n");
+  printk("Total Process Slots : %d\n", NPROC);
+  printk("Allocated Processes : %d\n", allocated);
+  printk("USED                : %d\n", counts[USED]);
+  printk("SLEEPING            : %d\n", counts[SLEEPING]);
+  printk("RUNNABLE            : %d\n", counts[RUNNABLE]);
+  printk("RUNNING             : %d\n", counts[RUNNING]);
+  printk("ZOMBIE              : %d\n", counts[ZOMBIE]);
+  printk("UNUSED              : %d\n", counts[UNUSED]);
+}
