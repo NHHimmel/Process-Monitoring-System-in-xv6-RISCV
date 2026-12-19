@@ -27,6 +27,8 @@ int uptime(void);
 int sync(void);
 int ps(void);
 int sleep(int);
+int psinfo(int);
+int psfilter(int);
 
 // ulib.c
 int stat(const char *, struct stat *);
