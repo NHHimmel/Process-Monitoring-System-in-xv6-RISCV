@@ -35,10 +35,10 @@ int main(int argc, char *argv[]){
       printf("Error: fork failed.\n");
       break;
     } else if (pid == 0) {
+      printf("Child created. PID: %d\n", getpid());
       sleep(200);
       exit(0);
     } else {
-      printf("Child created. PID: %d\n", getpid());
       created_children++;
     }
   }
